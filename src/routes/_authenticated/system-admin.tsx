@@ -1,3 +1,4 @@
+import { InfoHint } from "@/components/hint";
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -393,7 +394,7 @@ function Visibility({ d }: { d: Overview }) {
         <SelectContent>{d.worlds.map((w: any) => <SelectItem key={w.id} value={w.id}>{w.flag_emoji} {w.name}</SelectItem>)}</SelectContent>
       </Select>
       <div className="pirate-card rounded-2xl overflow-x-auto">
-        <div className="p-3 font-display">Po savezu (default isključeno)</div>
+        <div className="p-3 font-display flex items-center gap-2">Po savezu (default isključeno) <InfoHint text="Uključena dozvola daje svim članovima saveza uvid u poene i statuse drugih saveza istog svijeta. Ko je krenuo ili pokupio se nikad ne otkriva, a drugi svjetovi su uvijek skriveni." /></div>
         <table className="w-full text-sm">
           <thead className="text-[10px] uppercase tracking-widest text-muted-foreground"><tr><th className="text-left p-3">Savez</th>{PERMS.map(([k, l]) => <th key={k} className="p-3">{l}</th>)}</tr></thead>
           <tbody>
@@ -409,7 +410,7 @@ function Visibility({ d }: { d: Overview }) {
         </table>
       </div>
       <div className="pirate-card rounded-2xl overflow-x-auto">
-        <div className="p-3 font-display">Po korisniku (ima prednost nad savezom)</div>
+        <div className="p-3 font-display flex items-center gap-2">Po korisniku (ima prednost nad savezom) <InfoHint text="Pojedinačna postavka važi umjesto postavke saveza. „Kao savez“ koristi dozvolu njegovog saveza." /></div>
         <table className="w-full text-sm">
           <thead className="text-[10px] uppercase tracking-widest text-muted-foreground"><tr><th className="text-left p-3">Korisnik</th>{PERMS.map(([k, l]) => <th key={k} className="p-3">{l}</th>)}</tr></thead>
           <tbody>

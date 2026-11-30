@@ -17,6 +17,7 @@ export interface CurrentUserData {
     username: string;
     email: string;
     is_active: boolean;
+    tutorial_dismissed?: boolean;
   } | null;
   roles: AppRole[];
   isSystemAdmin: boolean;

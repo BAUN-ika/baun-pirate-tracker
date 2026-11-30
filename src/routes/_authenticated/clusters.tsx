@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/page-header";
+import { InfoHint } from "@/components/hint";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -235,7 +237,7 @@ function ClustersPage() {
         <div>
           <Label htmlFor="radius" className="text-xs uppercase tracking-widest text-muted-foreground">
             Radius koordinata (±)
-          </Label>
+          </Label>{" "}<InfoHint text="Koliko polja po x i y igrači smiju biti udaljeni da bi bili u istom klasteru. Klaster ima najmanje 2 igrača." />
           <Input
             id="radius"
             type="number"
@@ -253,7 +255,7 @@ function ClustersPage() {
         <div>
           <Label className="text-xs uppercase tracking-widest text-muted-foreground">
             Odnos
-          </Label>
+          </Label>{" "}<InfoHint text="Filtriraj po konačnom odnosu: odnos igrača ima prednost nad odnosom saveza. Klasteri se ponovo računaju nad filtriranim igračima." />
           <Select
             value={relationFilter}
             onValueChange={(v) => setRelationFilter(v as RelationFilter)}
@@ -277,7 +279,7 @@ function ClustersPage() {
         <div>
           <Label className="text-xs uppercase tracking-widest text-muted-foreground">
             Status
-          </Label>
+          </Label>{" "}<InfoHint text="Filtriraj po zajedničkom statusu mete (Ready, En Route, Pokupljeno). Klasteri se ponovo računaju." />
           <Select
             value={statusFilter}
             onValueChange={(v) => setStatusFilter(v as StatusFilter)}

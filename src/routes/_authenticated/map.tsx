@@ -38,6 +38,8 @@ import { getCurrentPeriod, getPreviousPeriod, type Period } from "@/lib/period";
 import { useRegions, type PirateRegion } from "@/hooks/use-regions";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
+import { InfoHint } from "@/components/hint";
+
 
 export const Route = createFileRoute("/_authenticated/map")({
   component: PirateMapPage,
@@ -535,6 +537,7 @@ function MapView({ period, label }: { period: Period; label: string }) {
             <label htmlFor="show-regions" className="text-sm cursor-pointer">
               Prikaži reone
             </label>
+            <InfoHint text="Prikaži teritorije pirata kao proziran sloj. Ne blokira klikove ni zumiranje mape." />
             <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
               {regions.length} rejona
             </span>

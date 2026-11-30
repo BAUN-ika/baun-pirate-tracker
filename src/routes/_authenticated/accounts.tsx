@@ -6,6 +6,7 @@ import { Anchor, Coins, MapPin, Pencil, Plus, Ship, Timer, Trash2, X } from "luc
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/page-header";
+import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -204,12 +205,14 @@ function AccountsPage() {
         description="Tvoji Ikariam nalozi, koordinate tvrđave i piratski poeni."
         actions={
           <Dialog open={addOpen} onOpenChange={setAddOpen}>
+            <Hint text="Dodaj Ikariam nalog sa koordinatama tvrđave i trenutnim piratskim poenima.">
             <DialogTrigger asChild>
-              <Button>
+              <Button data-tour="add-account">
                 <Plus className="size-4 mr-2" />
                 Dodaj nalog
               </Button>
             </DialogTrigger>
+            </Hint>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Novi Ikariam nalog</DialogTitle>
@@ -467,6 +470,7 @@ function AccountCard({
       {!editing && (
         <div className="flex flex-col gap-2">
           <div className="flex gap-2">
+            <Hint text="Izmijeni username, koordinate ili poene. Ručno uneseni poeni imaju prednost nad highscore listom." className="flex-1">
             <Button
               variant="outline"
               size="sm"
@@ -475,12 +479,15 @@ function AccountCard({
             >
               <Pencil className="size-3.5 mr-1.5" /> Uredi
             </Button>
+            </Hint>
             <AlertDialog>
+              <Hint text="Trajno obriši ovaj nalog. Prije brisanja tražiće se potvrda.">
               <AlertDialogTrigger asChild>
-                <Button variant="outline" size="sm" className="text-destructive">
+                <Button variant="outline" size="sm" className="text-destructive" aria-label="Obriši nalog">
                   <Trash2 className="size-3.5" />
                 </Button>
               </AlertDialogTrigger>
+              </Hint>
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>Obrisati nalog?</AlertDialogTitle>
@@ -505,8 +512,9 @@ function AccountCard({
           </div>
            <div className="grid grid-cols-3 gap-2">
             {MISSION_TYPES.map((m) => (
+              <Hint key={m.type} wrap className="w-full" text={`Pokreni ${m.hours}h misiju za ovaj nalog. Kad istekne, automatski dodaje +${m.reward.toLocaleString("bs-BA")} poena.`}>
               <Button
-                key={m.type}
+                className="w-full"
                 variant="secondary"
                 size="sm"
                 disabled={startBusy}
@@ -514,6 +522,7 @@ function AccountCard({
               >
                 <Ship className="size-3.5 mr-1.5" /> {m.hours}h misija
               </Button>
+              </Hint>
             ))}
           </div>
         </div>
@@ -584,7 +593,7 @@ function BulkMissionsCard({
 }) {
   const disabled = accountCount === 0 || busy;
   return (
-    <div className="pirate-card rounded-2xl p-6 mb-6">
+    <div data-tour="mass-missions" className="pirate-card rounded-2xl p-6 mb-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -630,12 +639,14 @@ function BulkConfirmButton({
 }) {
   return (
     <AlertDialog>
+      <Hint wrap text={disabled ? "Dodaj barem jedan Ikariam nalog da bi mogao pokrenuti masovnu misiju." : "Pokreni ovu misiju za sve svoje naloge odjednom. Svaki nalog dobija nagradu kad misija istekne."}>
       <AlertDialogTrigger asChild>
         <Button variant="secondary" size="sm" disabled={disabled}>
           <Ship className="size-3.5 mr-1.5" />
           {label}
         </Button>
       </AlertDialogTrigger>
+      </Hint>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Masovna misija</AlertDialogTitle>

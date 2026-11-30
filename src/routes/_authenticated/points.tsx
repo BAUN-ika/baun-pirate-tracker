@@ -7,6 +7,8 @@ import { Search, Timer } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/page-header";
+import { Hint } from "@/components/hint";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -215,12 +217,14 @@ function PointsPage() {
             <SelectItem value="collected">POKUPLJENO</SelectItem>
           </SelectContent>
         </Select>
-        <Button
-          variant={onlyPositive ? "default" : "outline"}
-          onClick={() => setOnlyPositive((v) => !v)}
-        >
-          Samo &gt;0
-        </Button>
+        <Hint text="Sakrij naloge bez piratskih poena.">
+          <Button
+            variant={onlyPositive ? "default" : "outline"}
+            onClick={() => setOnlyPositive((v) => !v)}
+          >
+            Samo &gt;0
+          </Button>
+        </Hint>
       </div>
 
       <div className="pirate-card rounded-2xl overflow-hidden">

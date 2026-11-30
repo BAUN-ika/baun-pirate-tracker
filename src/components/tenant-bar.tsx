@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { useTenant } from "@/hooks/use-tenant";
 import { LanguageSelect } from "@/components/language-select";
+import { Hint } from "@/components/hint";
 
 /** Oznaka svijeta gore desno; izbornik samo kad korisnik ima više članstava. */
 export function TenantBar() {
@@ -41,17 +42,21 @@ export function TenantBar() {
             <Eye className="size-4" />
             System Admin View: {activeWorld?.name} / {activeAlliance.tag}
           </span>
-          <Button size="sm" variant="outline" onClick={() => exitViewAs()}>
-            Izađi iz view-as
-          </Button>
+          <Hint text="Vrati se u svoj savez. Do tada gledaš aplikaciju kao član izabranog saveza.">
+            <Button size="sm" variant="outline" onClick={() => exitViewAs()}>
+              Izađi iz view-as
+            </Button>
+          </Hint>
         </div>
       )}
       <div className="flex justify-end items-center gap-2 text-sm">
         {memberAlliances.length > 1 && !isViewAs ? (
           <Select value={activeAlliance.id} onValueChange={change}>
+            <Hint side="bottom" text="Promijeni aktivni savez. Svi podaci, uloge i akcije odnose se samo na izabrani savez.">
             <SelectTrigger className="h-8 w-auto min-w-44">
               <SelectValue />
             </SelectTrigger>
+            </Hint>
             <SelectContent>
               {memberAlliances.map((a) => (
                 <SelectItem key={a.id} value={a.id}>
@@ -61,14 +66,14 @@ export function TenantBar() {
             </SelectContent>
           </Select>
         ) : (
-          <span data-no-i18n className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-muted-foreground">
+          <Hint side="bottom" text="Tvoj aktivni svijet. Podaci iz drugih svjetova se nikad ne prikazuju."><span data-no-i18n tabIndex={0} className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-muted-foreground">
             {activeWorld?.flag_emoji ? (
               <span>{activeWorld.flag_emoji}</span>
             ) : (
               <Globe2 className="size-3.5" />
             )}
             {activeWorld?.name}
-          </span>
+          </span></Hint>
         )}
         <LanguageSelect />
       </div>

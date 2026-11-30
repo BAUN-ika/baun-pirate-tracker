@@ -3,6 +3,7 @@ import {
   Anchor,
   Coins,
   Compass,
+  HelpCircle,
   FileClock,
   LayoutDashboard,
   ListOrdered,
@@ -24,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import { useCurrentUser, type AppRole } from "@/hooks/use-current-user";
 import { cn } from "@/lib/utils";
 import { useTenant } from "@/hooks/use-tenant";
+import { useTour, resetTourOffer } from "@/components/onboarding/tour";
+import { Hint } from "@/components/hint";
 
 interface NavItem {
   label: string;
@@ -60,6 +63,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { data, isAdmin, isSystemAdmin } = useCurrentUser();
   const { tenant } = useTenant();
   const nav = useNavigate();
+  const tour = useTour();
 
   const visible = NAV.filter((n) => {
     if (n.sysAdmin) return isSystemAdmin;
@@ -69,6 +73,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   });
 
   const logout = async () => {
+    resetTourOffer();
     await supabase.auth.signOut();
     toast.success("Odjavljen.");
     nav({ to: "/login" });
@@ -87,7 +92,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
         : undefined;
 
   return (
-    <aside className="w-full lg:w-64 lg:min-h-screen bg-sidebar border-r border-sidebar-border flex flex-col">
+    <aside data-tour="sidebar" className="w-full lg:w-64 lg:min-h-screen bg-sidebar border-r border-sidebar-border flex flex-col">
       <div className="px-5 py-6 flex items-center gap-3 border-b border-sidebar-border">
         <div className="size-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center">
           <Ship className="size-5 text-gold" />
@@ -144,10 +149,18 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
             )}
           </div>
         </div>
-        <Button variant="outline" size="sm" className="w-full" onClick={logout}>
-          <LogOut className="size-4 mr-2" />
-          Odjava
-        </Button>
+        <Hint text="Ponovo pokreni kratak obilazak najvažnijih funkcija aplikacije.">
+          <Button variant="ghost" size="sm" className="w-full mb-2 justify-start text-muted-foreground" onClick={() => { onNavigate?.(); tour.start(); }} data-tour="help">
+            <HelpCircle className="size-4 mr-2" />
+            Pokreni tutorijal
+          </Button>
+        </Hint>
+        <Hint text="Odjavi se sa ovog uređaja. Tvoji podaci ostaju sačuvani.">
+          <Button variant="outline" size="sm" className="w-full" onClick={logout}>
+            <LogOut className="size-4 mr-2" />
+            Odjava
+          </Button>
+        </Hint>
       </div>
     </aside>
   );

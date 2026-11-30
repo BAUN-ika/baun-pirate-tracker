@@ -1124,6 +1124,7 @@ export type Database = {
           email: string
           id: string
           is_active: boolean
+          tutorial_dismissed: boolean
           username: string
         }
         Insert: {
@@ -1131,6 +1132,7 @@ export type Database = {
           email: string
           id: string
           is_active?: boolean
+          tutorial_dismissed?: boolean
           username: string
         }
         Update: {
@@ -1138,6 +1140,7 @@ export type Database = {
           email?: string
           id?: string
           is_active?: boolean
+          tutorial_dismissed?: boolean
           username?: string
         }
         Relationships: []

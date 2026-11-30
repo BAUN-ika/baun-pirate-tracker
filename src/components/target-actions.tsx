@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Coins } from "lucide-react";
+import { Hint } from "@/components/hint";
 import { AssignDialog } from "@/components/assign-dialog";
 import { StatusBadge } from "@/components/alliance-badge";
 import type { RelationType } from "@/components/alliance-badge";
@@ -23,7 +24,18 @@ export function TargetStatusCell({
   const status = st?.status ?? "ready";
   return (
     <div>
-      <StatusBadge status={status} />
+      <Hint
+        wrap
+        text={
+          status === "en_route"
+            ? "Pirat je krenuo po ove poene. Ostali vide da je meta zauzeta."
+            : status === "collected"
+              ? "Poeni su pokupljeni i postavljeni na 0. Status se vraća na Ready čim stignu novi poeni."
+              : "Meta je slobodna — niko još nije krenuo po ove poene."
+        }
+      >
+        <StatusBadge status={status} />
+      </Hint>
       {status === "en_route" && (
         <div className="text-[10px] text-muted-foreground mt-0.5">
           EN ROUTE · {st?.assigned_pirate_name ?? "—"}
@@ -62,23 +74,28 @@ export function TargetActions({
   return (
     <div className="flex items-center justify-end gap-1 whitespace-nowrap">
       {status === "en_route" ? (
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={actions.cancel.isPending}
-          onClick={() => actions.cancel.mutate(target.ikariam_username)}
-        >
-          Otkaži
-        </Button>
+        <Hint text="Poništi „En Route“ i vrati metu na Ready da je drugi pirat može preuzeti.">
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={actions.cancel.isPending}
+            onClick={() => actions.cancel.mutate(target.ikariam_username)}
+          >
+            Otkaži
+          </Button>
+        </Hint>
       ) : (
+        <Hint wrap text="Označi da ideš po ove poene (En Route). Svi u savezu odmah vide ko je krenuo.">
         <AssignDialog
           targetLabel={`${target.ikariam_username} (${target.coordinates ?? "—"})`}
           warning={warning}
           loading={actions.enRoute.isPending}
           onConfirm={(name) => actions.enRoute.mutate({ target, pirate_name: name })}
         />
+        </Hint>
       )}
       {isCollector && (
+        <Hint wrap text="Označi poene kao pokupljene: postavljaju se na 0 svuda i upisuju u učinak izabranog pirata.">
         <AssignDialog
           targetLabel={`${target.ikariam_username} (${target.coordinates ?? "—"})`}
           triggerLabel="Pokupi"
@@ -98,6 +115,7 @@ export function TargetActions({
             actions.collect.mutate({ target, collected_by_name: name })
           }
         />
+        </Hint>
       )}
       {isCollector && status === "collected" && (
         <span className="text-[10px] text-muted-foreground">

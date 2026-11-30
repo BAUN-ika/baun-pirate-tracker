@@ -106,6 +106,13 @@
       "when": 1796075563440,
       "tag": "0014_scope_permissive_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796076191475,
+      "tag": "0015_profile_tutorial_dismissed",
+      "breakpoints": true
     }
   ]
 }

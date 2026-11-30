@@ -5,7 +5,10 @@ import {
   redirect,
   useNavigate,
 } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { HelpCircle, Menu, X } from "lucide-react";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { TourProvider, useTour } from "@/components/onboarding/tour";
+import { Hint } from "@/components/hint";
 import { supabase } from "@/integrations/supabase/client";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Button } from "@/components/ui/button";
@@ -22,6 +25,17 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthLayout() {
+  return (
+    <TooltipProvider delayDuration={300} skipDelayDuration={150}>
+      <TourProvider>
+        <AuthLayoutInner />
+      </TourProvider>
+    </TooltipProvider>
+  );
+}
+
+function AuthLayoutInner() {
+  const tour = useTour();
   const [open, setOpen] = useState(false);
   const { data, loading } = useCurrentUser();
   const nav = useNavigate();
@@ -38,7 +52,14 @@ function AuthLayout() {
       {/* Mobile top bar */}
       <div className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-border bg-sidebar">
         <div className="font-display text-gold">BAUN Pirate Tracker</div>
+        <div className="flex items-center gap-1">
+        <Hint text="Ponovo pokreni kratak obilazak najvažnijih funkcija aplikacije.">
+          <Button variant="ghost" size="icon" onClick={() => { setOpen(false); tour.start(); }} aria-label="Pokreni tutorijal" data-tour="help">
+            <HelpCircle className="size-5" />
+          </Button>
+        </Hint>
         <Button
+          data-tour="mobile-menu"
           variant="ghost"
           size="icon"
           onClick={() => setOpen((v) => !v)}
@@ -46,6 +67,7 @@ function AuthLayout() {
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </Button>
+        </div>
       </div>
 
       {/* Sidebar */}
