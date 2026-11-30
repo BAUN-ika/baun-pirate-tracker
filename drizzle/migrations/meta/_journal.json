@@ -99,6 +99,13 @@
       "when": 1793476734358,
       "tag": "0013_enrich_mission_completed_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796075563440,
+      "tag": "0014_scope_permissive_policies",
+      "breakpoints": true
     }
   ]
 }
