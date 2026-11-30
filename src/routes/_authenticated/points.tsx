@@ -173,7 +173,7 @@ function PointsPage() {
 
       {isPirate && !isAdmin && <AllianceRelationsCard />}
 
-      <div className="pirate-card rounded-2xl p-4 mb-4 mt-4 flex flex-col lg:flex-row gap-3">
+      <div data-tour="points-filters" className="pirate-card rounded-2xl p-4 mb-4 mt-4 flex flex-col lg:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
@@ -298,7 +298,7 @@ function PointsPage() {
                           map={statusMap}
                         />
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3" data-tour="target-actions">
                         <TargetActions
                           target={{
                             ikariam_username: r.ikariam_username,

@@ -189,7 +189,7 @@ function NearbyPage() {
         description="Unesi koordinate i dobij listu meta sortiranu od najbližih ka najdaljim — iz Highscore liste i iz Piratskih poena saveza."
       />
 
-      <div className="pirate-card rounded-2xl p-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-end">
+      <div data-tour="nearby-origin" className="pirate-card rounded-2xl p-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-end">
         <div className="sm:w-56">
           <Label htmlFor="origin" className="text-xs uppercase tracking-widest text-muted-foreground">
             Moje koordinate (N:N)

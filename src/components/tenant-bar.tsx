@@ -49,7 +49,7 @@ export function TenantBar() {
           </Hint>
         </div>
       )}
-      <div className="flex justify-end items-center gap-2 text-sm">
+      <div data-tour="tenant-bar" className="flex justify-end items-center gap-2 text-sm">
         {memberAlliances.length > 1 && !isViewAs ? (
           <Select value={activeAlliance.id} onValueChange={change}>
             <Hint side="bottom" text="Promijeni aktivni savez. Svi podaci, uloge i akcije odnose se samo na izabrani savez.">

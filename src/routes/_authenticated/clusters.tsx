@@ -233,7 +233,7 @@ function ClustersPage() {
         description="Pronađi gdje se nalazi najveća koncentracija piratskih poena u blizini — na osnovu koordinata iz Highscore liste. Igrači iz BAUN saveza i nalozi iz 'Piratski poeni saveza' su isključeni."
       />
 
-      <div className="pirate-card rounded-2xl p-4 mb-4 grid gap-3 sm:grid-cols-3 sm:items-start">
+      <div data-tour="cluster-filters" className="pirate-card rounded-2xl p-4 mb-4 grid gap-3 sm:grid-cols-3 sm:items-start">
         <div>
           <Label htmlFor="radius" className="text-xs uppercase tracking-widest text-muted-foreground">
             Radius koordinata (±)
@@ -385,7 +385,7 @@ function ClusterList({
           Nema klastera sa najmanje 2 igrača za odabrani radius.
         </div>
       ) : (
-        <div className="space-y-4">
+        <div data-tour="cluster-list" className="space-y-4">
           {clusters.map((c) => (
             <ClusterCard key={c.key} cluster={c} radius={radius} statusMap={statusMap} />
           ))}

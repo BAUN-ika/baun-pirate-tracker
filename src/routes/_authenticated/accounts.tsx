@@ -470,7 +470,7 @@ function AccountCard({
       {!editing && (
         <div className="flex flex-col gap-2">
           <div className="flex gap-2">
-            <Hint text="Izmijeni username, koordinate ili poene. Ručno uneseni poeni imaju prednost nad highscore listom." className="flex-1">
+            <Hint text="Izmijeni username, koordinate ili poene." className="flex-1">
             <Button
               variant="outline"
               size="sm"

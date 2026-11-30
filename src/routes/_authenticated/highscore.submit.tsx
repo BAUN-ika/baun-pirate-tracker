@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/page-header";
-import { Hint, InfoHint } from "@/components/hint";
+import { Hint } from "@/components/hint";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -101,7 +101,7 @@ function HighscoreSubmitPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <div data-tour="highscore-paste" className="pirate-card rounded-2xl p-5">
-          <h2 className="font-display text-lg mb-2 flex items-center gap-2">Zalijepi podatke <InfoHint text="Igrači iz liste dobijaju nove poene samo ako od posljednjih 18:00 nije bilo novijeg unosa za njih. CURRENT_PLAYER i „Moji nalozi“ se uvijek prihvataju." /></h2>
+          <h2 className="font-display text-lg mb-2 flex items-center gap-2">Zalijepi podatke</h2>
           <p className="text-xs text-muted-foreground mb-3">
             Textarea podržava 3 formata u istom tekstu:
             <br />• <span className="text-foreground">Ručni unos:</span>{" "}
@@ -129,13 +129,15 @@ function HighscoreSubmitPage() {
               Validnih: <span className="text-success">{valid.length}</span> · Nevalidnih:{" "}
               <span className="text-destructive">{invalid.length}</span>
             </div>
-            <Hint wrap text="Snimi validne redove za aktuelni period (18:00 → 18:00) i ažuriraj poene svuda u aplikaciji prema pravilima prioriteta.">
+            <Hint wrap text="Snimi validne redove i osvježi poene u cijeloj aplikaciji.">
+            <span data-tour="highscore-save" className="inline-flex">
             <Button
               disabled={valid.length === 0 || mut.isPending}
               onClick={() => mut.mutate()}
             >
               {mut.isPending ? "Snimam..." : "Sačuvaj highscore unos"}
             </Button>
+            </span>
             </Hint>
           </div>
         </div>

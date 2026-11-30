@@ -128,7 +128,7 @@ function Dashboard() {
         description="Pregled stanja saveza i piratskih operacija."
       />
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div data-tour="dashboard-stats" className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <Stat label="Naloga" value={stats.data?.total ?? "—"} icon={Anchor} />
         <Stat
           label="Ukupno poena"

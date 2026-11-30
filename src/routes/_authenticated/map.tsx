@@ -398,7 +398,7 @@ function MapView({ period, label }: { period: Period; label: string }) {
       </div>
 
       {/* filteri */}
-      <div className="pirate-card rounded-2xl p-4 mb-4">
+      <div data-tour="map-filters" className="pirate-card rounded-2xl p-4 mb-4">
         <div className="flex items-center justify-between lg:hidden mb-3">
           <div className="text-xs uppercase tracking-widest text-muted-foreground">Filteri</div>
           <Button variant="outline" size="sm" onClick={() => setShowFilters((v) => !v)}>
@@ -476,7 +476,7 @@ function MapView({ period, label }: { period: Period; label: string }) {
       </div>
 
       {/* legenda + zoom */}
-      <div className="pirate-card rounded-2xl p-4 mb-4 flex flex-wrap items-center gap-4 justify-between">
+      <div data-tour="map-legend" className="pirate-card rounded-2xl p-4 mb-4 flex flex-wrap items-center gap-4 justify-between">
         <div className="flex flex-wrap items-center gap-4">
           {REL_KEYS.map((k) => (
             <div key={k} className="flex items-center gap-2 text-xs">
@@ -526,7 +526,7 @@ function MapView({ period, label }: { period: Period; label: string }) {
       </div>
 
       {/* rejoni pirata */}
-      <div className="pirate-card rounded-2xl p-4 mb-4">
+      <div data-tour="map-regions" className="pirate-card rounded-2xl p-4 mb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Switch
@@ -625,6 +625,7 @@ function MapView({ period, label }: { period: Period; label: string }) {
         ) : (
           <div
             ref={hostRef}
+            data-tour="map-canvas"
             className="relative mx-auto max-w-[900px] touch-none select-none overflow-hidden rounded-xl border border-border"
             style={{ aspectRatio: "1 / 1", cursor: "grab" }}
             onPointerDown={onPointerDown}

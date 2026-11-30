@@ -44,6 +44,7 @@ import {
   type RegionItem,
 } from "@/hooks/use-regions";
 import { saveRegion, deleteRegion } from "@/lib/regions.functions";
+import { InfoHint } from "@/components/hint";
 import { RegionImportDialog } from "@/components/assignments-import";
 
 export const Route = createFileRoute("/_authenticated/regions")({
@@ -143,7 +144,7 @@ function RegionsPage() {
         description="Rejon = pirat + koordinate/opsezi + igrači koje pirat kupi na tim koordinatama. Ručni unos i Excel import upisuju iste podatke. Rejoni su trajna konfiguracija i ne resetuju se sa pirate round-om ni dnevnim periodima."
       />
 
-      <div className="pirate-card rounded-2xl p-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+      <div data-tour="regions-toolbar" className="pirate-card rounded-2xl p-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-center">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
@@ -155,11 +156,12 @@ function RegionsPage() {
         </div>
         {canManage && (
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <Button data-tour="regions-import" variant="outline" onClick={() => setImportOpen(true)}>
               <FileSpreadsheet className="size-4 mr-2" />
               Importuj Excel
             </Button>
             <Button
+              data-tour="regions-add"
               onClick={() => {
                 setEditing(null);
                 setOpen(true);
@@ -643,8 +645,8 @@ function RegionDialog({
           </div>
 
           <div className="rounded-xl border border-border p-3">
-            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-              Koordinate i igrači
+            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1">
+              Koordinate i igrači <InfoHint text="Pojedinačna polja x:y. Svakoj koordinati možeš dodati igrače koje pirat kupi na njoj." />
             </div>
             <div className="flex gap-2">
               <Input
@@ -732,8 +734,8 @@ function RegionDialog({
           </div>
 
           <div className="rounded-xl border border-border p-3">
-            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-              Opseg
+            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1">
+              Opseg <InfoHint text="Pravougaonik od X do X i od Y do Y — cijelo područje koje pirat pokriva." />
             </div>
             <div className="flex flex-wrap items-end gap-2">
               <div>

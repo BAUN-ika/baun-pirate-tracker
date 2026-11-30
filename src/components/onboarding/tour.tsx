@@ -16,14 +16,16 @@ import {
 } from "@/components/ui/dialog";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { cn } from "@/lib/utils";
-import { TOUR_STEPS } from "./tour-steps";
+import { PAGE_TOURS, TOUR_STEPS, type TourStep } from "./tour-steps";
 
 const OFFERED_KEY = (uid: string) => `tour-offered-${uid}`;
 
 interface TourCtx {
-  start: () => void;
+  /** Bez argumenta: glavni obilazak. Sa pathname-om: mini-vodič te stranice. */
+  start: (page?: string) => void;
+  hasPageTour: (page: string) => boolean;
 }
-const Ctx = React.createContext<TourCtx>({ start: () => {} });
+const Ctx = React.createContext<TourCtx>({ start: () => {}, hasPageTour: () => false });
 export const useTour = () => React.useContext(Ctx);
 
 /** Pri odjavi: sljedeća prijava ponovo nudi obilazak (osim ako je isključen). */
@@ -44,14 +46,20 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   const [active, setActive] = React.useState(false);
   const [offer, setOffer] = React.useState(false);
   const [index, setIndex] = React.useState(0);
+  const [page, setPage] = React.useState<string | null>(null);
 
-  const steps = React.useMemo(
-    () =>
-      TOUR_STEPS.filter((s) =>
-        s.when ? s.when({ isAdmin: user.isAdmin, isCollector: user.isCollector, data: user.data }) : true,
+  const filterSteps = React.useCallback(
+    (list: TourStep[]) =>
+      list.filter((s) =>
+        s.when ? s.when({ isAdmin: user.isAdmin, isPirate: user.isPirate, isCollector: user.isCollector, data: user.data }) : true,
       ),
-    [user.isAdmin, user.isCollector, user.data],
+    [user.isAdmin, user.isPirate, user.isCollector, user.data],
   );
+  const steps = React.useMemo(
+    () => filterSteps(page ? (PAGE_TOURS[page] ?? []) : TOUR_STEPS),
+    [filterSteps, page],
+  );
+  const hasPageTour = React.useCallback((p: string) => filterSteps(PAGE_TOURS[p] ?? []).length > 0, [filterSteps]);
 
   const uid = user.data?.user.id;
   const dismissed = !!(user.data?.profile as { tutorial_dismissed?: boolean } | null)?.tutorial_dismissed;
@@ -66,7 +74,8 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     setOffer(true);
   }, [uid, user.loading, user.data?.profile, dismissed]);
 
-  const start = React.useCallback(() => {
+  const start = React.useCallback((p?: string) => {
+    setPage(typeof p === "string" ? p : null);
     setOffer(false);
     setIndex(0);
     setActive(true);
@@ -86,7 +95,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   }, [uid, qc]);
 
   return (
-    <Ctx.Provider value={{ start }}>
+    <Ctx.Provider value={{ start, hasPageTour }}>
       {children}
       <Dialog open={offer} onOpenChange={setOffer}>
         <DialogContent className="sm:max-w-md">
@@ -100,7 +109,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-col gap-2 sm:flex-col sm:space-x-0">
-            <Button onClick={start} className="w-full">Pokreni obilazak</Button>
+            <Button onClick={() => start()} className="w-full">Pokreni obilazak</Button>
             <Button variant="outline" onClick={() => setOffer(false)} className="w-full">Kasnije</Button>
             <Button variant="ghost" size="sm" onClick={dontShowAgain} className="w-full text-muted-foreground">
               Ne prikazuj ponovo
@@ -115,6 +124,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
           setIndex={setIndex}
           onClose={() => setActive(false)}
           onDontShow={dontShowAgain}
+          showDontShow={!page}
         />
       )}
     </Ctx.Provider>
@@ -127,12 +137,14 @@ function TourOverlay({
   setIndex,
   onClose,
   onDontShow,
+  showDontShow,
 }: {
-  steps: typeof TOUR_STEPS;
+  steps: TourStep[];
   index: number;
   setIndex: (i: number) => void;
   onClose: () => void;
   onDontShow: () => void;
+  showDontShow: boolean;
 }) {
   const step = steps[index];
   const nav = useNavigate();
@@ -311,13 +323,13 @@ function TourOverlay({
               </Button>
             </div>
           </div>
-          <button
+          {showDontShow && <button
             type="button"
             onClick={onDontShow}
             className="mt-3 text-[11px] text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
           >
             Ne prikazuj ponovo
-          </button>
+          </button>}
         </div>
       )}
     </div>,

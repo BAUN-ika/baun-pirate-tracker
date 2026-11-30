@@ -49,6 +49,7 @@ function PirateScannerPage() {
           <div className="flex items-center justify-center py-6 border border-dashed border-gold/30 rounded-xl bg-card/40">
             <a
               ref={bookmarkletRef}
+              data-tour="bookmarklet"
               draggable="true"
               onClick={(e) => e.preventDefault()}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-b from-gold/30 to-gold/10 border border-gold/60 text-gold font-display text-base shadow-lg hover:from-gold/40 hover:to-gold/20 transition cursor-grab active:cursor-grabbing"
@@ -69,7 +70,7 @@ function PirateScannerPage() {
           </div>
         </div>
 
-        <div className="pirate-card rounded-2xl p-6 space-y-4">
+        <div data-tour="scanner-steps" className="pirate-card rounded-2xl p-6 space-y-4">
           <h2 className="font-display text-xl">Upute za korištenje</h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-foreground/90">
             <li>Prevuci dugme "Pirate Scanner" u bookmarks bar browsera.</li>

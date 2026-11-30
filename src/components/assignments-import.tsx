@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Download, FileSpreadsheet } from "lucide-react";
 import { toast } from "sonner";
+import { InfoHint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -198,8 +199,8 @@ export function RegionImportDialog({
           </div>
 
           <div className="rounded-xl border border-border p-3">
-            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-              Način importa
+            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1">
+              Način importa <InfoHint text="„Dodaj na postojeće“ zadržava igrače koji su već u rejonu. „Zamijeni“ briše samo igrače ovog rejona i upisuje one iz fajla; koordinate i opsezi ostaju." />
             </div>
             <div className="flex flex-col gap-2 text-sm">
               <label className="flex items-center gap-2">
