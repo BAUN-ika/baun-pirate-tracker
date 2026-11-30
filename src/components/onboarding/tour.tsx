@@ -143,6 +143,8 @@ function TourOverlay({
   const elRef = React.useRef<Element | null>(null);
   const cardRef = React.useRef<HTMLDivElement>(null);
   const last = index === steps.length - 1;
+  const stepRef = React.useRef(step);
+  stepRef.current = step;
 
   // Pređi na stranicu koraka.
   React.useEffect(() => {
@@ -181,7 +183,16 @@ function TourOverlay({
   React.useEffect(() => {
     const update = () => {
       setVw(window.innerWidth);
-      if (elRef.current) setRect(elRef.current.getBoundingClientRect());
+      let el = elRef.current;
+      if (el && (!el.isConnected || !isVisible(el))) {
+        el = null;
+        for (const sel of stepRef.current.targets ?? []) {
+          const found = Array.from(document.querySelectorAll(sel)).find(isVisible);
+          if (found) { el = found; break; }
+        }
+        elRef.current = el;
+      }
+      if (el) setRect(el.getBoundingClientRect());
     };
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, true);
